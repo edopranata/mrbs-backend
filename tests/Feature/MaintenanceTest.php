@@ -119,7 +119,7 @@ class MaintenanceTest extends TestCase
         $this->actingAs($sys)->putJson('/api/settings', ['audit_retention_days' => 90, 'log_retention_days' => 7, 'cache_clear_days' => 0])
             ->assertOk()
             ->assertJsonPath('values.audit_retention_days', 90)
-            ->assertJsonPath('maintenance.time', '01:00');
+            ->assertJsonPath('maintenance.time', '02:00');
         $this->assertSame(7, config('mrbs.log_retention_days'));
         $this->assertSame([90, 365], array_reverse(AuditLog::where('action', 'settings.updated')->sole()->changes['audit_retention_days']));
 

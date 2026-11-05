@@ -59,8 +59,8 @@ return [
     | Pemeliharaan Otomatis
     |--------------------------------------------------------------------------
     |
-    | `php artisan mrbs:cleanup` dijalankan scheduler setiap hari pada `cleanup_time` (cron
-    | `schedule:run` tiap menit, lihat scripts/cron-schedule.sh). Tiga nilai pertama bisa diubah
+    | `php artisan mrbs:cleanup` dijalankan scheduler setiap hari pada `cleanup_time` (di VPS container
+    | booking-scheduler, `schedule:work`; di shared hosting cron scripts/cron-schedule.sh). Tiga nilai pertama bisa diubah
     | System Admin dari menu Pengaturan. 0 = tidak dihapus / tidak dikosongkan otomatis.
     |
     */
@@ -75,8 +75,8 @@ return [
     // lama selalu dibuang setiap kali pembersihan berjalan.
     'cache_clear_days' => (int) env('MRBS_CACHE_CLEAR_DAYS', 7),
 
-    // Jam pembersihan harian (H:i, zona waktu aplikasi).
-    'cleanup_time' => env('MRBS_CLEANUP_TIME', '01:00'),
+    // Jam pembersihan harian (H:i, zona waktu aplikasi). 02:00 supaya tidak bersamaan dengan backup VPS pukul 01:00.
+    'cleanup_time' => env('MRBS_CLEANUP_TIME', '02:00'),
 
     /*
     |--------------------------------------------------------------------------

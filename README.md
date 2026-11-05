@@ -65,7 +65,7 @@ Di server pastikan `APP_ENV=production`, `APP_DEBUG=false`, dan `APP_URL=https:/
 
 ### Pemeliharaan otomatis
 
-Setiap hari pukul `MRBS_CLEANUP_TIME` (default 01:00) scheduler menjalankan `php artisan mrbs:cleanup`:
+Setiap hari pukul `MRBS_CLEANUP_TIME` (default 02:00) scheduler menjalankan `php artisan mrbs:cleanup`:
 
 | Yang dibersihkan | Pengaturan (menu Pengaturan → Pemeliharaan Otomatis) | Default |
 |---|---|---|

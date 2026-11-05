@@ -9,7 +9,8 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 // Pemeliharaan harian: audit log & file log lama, cache, dan sesi (batasnya di menu Pengaturan).
-// Di server, cron `scripts/cron-schedule.sh` menjalankan `schedule:run` setiap menit.
+// Di VPS, container booking-scheduler menjalankan `schedule:work`; di shared hosting, cron `scripts/cron-schedule.sh`
+// menjalankan `schedule:run` setiap menit.
 Schedule::command('mrbs:cleanup')
     ->dailyAt(config('mrbs.cleanup_time'))
     ->withoutOverlapping(60);
