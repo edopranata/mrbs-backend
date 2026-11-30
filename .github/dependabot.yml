@@ -1,0 +1,17 @@
+# Pembaruan dependensi bulanan. PR masuk ke dev dan ikut rilis berikutnya; cabang produksi hanya berubah saat deploy.
+# Minor dan patch digabung dalam satu PR per ekosistem, major dibuka terpisah karena bisa butuh penyesuaian kode.
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: monthly
+      time: "07:00"
+      timezone: Asia/Jakarta
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
